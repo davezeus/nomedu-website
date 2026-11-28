@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOMEDU — Learn anything. Your way.</title>
+<meta name="description" content="NOMEDU is an AI tutor that turns any topic into short lessons with pictures, quizzes and simple real-life scenarios.">
+<link rel="canonical" href="https://nomedu.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%98%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nomedu.com/">
+<meta property="og:title" content="NOMEDU: Learn anything. Your way.">
+<meta property="og:description" content="Short AI lessons built from pictures, quizzes and simple real-life scenarios.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --blue: #1a6bfa;
+    --blue-dark: #0f4fd4;
+    --blue-light: #e8f0fe;
+    --navy: #0d1f3c;
+    --text: #1a2340;
+    --muted: #5a6785;
+    --warm: #ff7a45;
+    --warm-light: #fff0e8;
+    --warm-dark: #b8470f;
+    --bg: #e6eeff;
+    --white: #ffffff;
+    --border: rgba(26,107,250,0.12);
+    --radius: 14px;
+    --font: 'Inter', -apple-system, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 68px;
+    background: rgba(230,238,255,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 1.2rem; font-weight: 800;
+    color: var(--navy); text-decoration: none; letter-spacing: -0.02em;
+  }
+  .nav-logo-icon {
+    width: 28px; height: 28px;
+    background: var(--blue); border-radius: 7px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    flex-shrink: 0;
+  }
+  .nav-logo-icon span {
+    display: block; width: 14px; height: 2px;
+    background: #fff; border-radius: 2px;
+  }
+  .nav-logo-icon span:nth-child(1) { width: 10px; align-self: flex-start; margin-left: 7px; }
+  .nav-logo strong { color: var(--blue); }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .nav-login { font-size: 0.9rem; font-weight: 600; color: var(--text); text-decoration: none; }
+  .nav-cta {
+    background: var(--blue); color: #fff;
+    padding: 0.55rem 1.3rem; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 700;
+    text-decoration: none; border: none; cursor: pointer;
+    font-family: var(--font); transition: background 0.15s, transform 0.1s;
+    display: inline-flex; align-items: center; gap: 4px;
+    box-shadow: 0 2px 12px rgba(26,107,250,0.35);
+  }
+  .nav-cta:hover { background: var(--blue-dark); }
+  .nav-cta:active { transform: scale(0.97); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 7rem 1.5rem 5rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+
+  /* concentric circles — left side decoration */
+  .circles {
+    position: absolute; left: -160px; top: 50%; transform: translateY(-50%);
+    width: 480px; height: 480px; pointer-events: none; opacity: 0.5;
+  }
+  .circles circle { fill: none; stroke: #c0d2f8; stroke-width: 1; }
+
+  /* subtle radial glow behind headline */
+  .hero::before {
+    content: '';
+    position: absolute; top: 10%; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 500px;
+    background: radial-gradient(ellipse, rgba(26,107,250,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(26,107,250,0.1); border: 1.5px solid rgba(26,107,250,0.2);
+    color: var(--blue); font-size: 0.72rem; font-weight: 700;
+    padding: 0.4rem 1rem; border-radius: 100px;
+    margin-bottom: 2rem; letter-spacing: 0.07em; text-transform: uppercase;
+  }
+  .hero-badge::before { content: '✦'; font-size: 0.55rem; }
+
+  h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900; line-height: 1.0;
+    letter-spacing: -0.04em; color: var(--navy);
+    margin-bottom: 1.1rem;
+  }
+  h1 .blue { color: var(--blue); }
+
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted);
+    max-width: 460px; margin: 0 auto 2.75rem;
+    font-weight: 400; line-height: 1.7;
+  }
+
+  /* ── SEARCH BAR ── */
+  .search-wrap {
+    width: 100%; max-width: 720px;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 6px 6px 6px 1.5rem;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 32px rgba(26,107,250,0.12), 0 1px 4px rgba(0,0,0,0.06);
+    border: 1.5px solid rgba(26,107,250,0.1);
+    transition: box-shadow 0.2s, border-color 0.2s;
+    margin-bottom: 1.5rem;
+  }
+  .search-wrap:focus-within {
+    border-color: rgba(26,107,250,0.4);
+    box-shadow: 0 4px 32px rgba(26,107,250,0.18), 0 0 0 4px rgba(26,107,250,0.06);
+  }
+  #topic-input {
+    flex: 1; border: none; outline: none; background: transparent;
+    font-family: var(--font); font-size: 1.05rem;
+    color: var(--text); caret-color: var(--blue);
+    resize: none; min-height: 44px; max-height: 120px;
+    padding: 0.5rem 0; line-height: 1.5;
+  }
+  #topic-input::placeholder { color: #aab4cc; }
+  #generate-btn {
+    background: var(--blue); color: #fff;
+    border: none; border-radius: 11px;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font); font-size: 0.975rem; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+    display: flex; align-items: center; gap: 6px;
+    transition: background 0.15s, transform 0.1s;
+    box-shadow: 0 2px 12px rgba(26,107,250,0.35);
+    flex-shrink: 0;
+  }
+  #generate-btn:hover { background: var(--blue-dark); }
+  #generate-btn:active { transform: scale(0.97); }
+  #generate-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .try-label {
+    font-size: 0.85rem; color: var(--muted); margin-bottom: 0.75rem; font-weight: 500;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 720px; }
+  .chip {
+    background: var(--white); border: 1.5px solid rgba(26,107,250,0.15);
+    color: var(--text); font-size: 0.85rem; font-weight: 500;
+    font-family: var(--font);
+    padding: 0.45rem 1rem; border-radius: 100px;
+    cursor: pointer; transition: all 0.15s;
+    display: flex; align-items: center; gap: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .chip:hover { background: var(--blue); color: #fff; border-color: var(--blue); box-shadow: 0 2px 12px rgba(26,107,250,0.3); }
+  .chip-icon { font-size: 0.9rem; }
+
+  /* ── LESSON OUTPUT ── */
+  #lesson-output {
+    width: 100%; max-width: 720px; margin: 1.5rem auto 0;
+    display: none; text-align: left;
+  }
+  .lesson-card {
+    background: var(--white); border-radius: 16px;
+    border: 1.5px solid rgba(26,107,250,0.12);
+    box-shadow: 0 4px 32px rgba(26,107,250,0.1);
+    overflow: hidden;
+  }
+  .lesson-header {
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid #edf1fb;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .lesson-topic-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 2px; }
+  .lesson-topic-name { font-size: 1rem; font-weight: 700; color: var(--navy); }
+  .xp-badge {
+    background: var(--warm-light); border: 1.5px solid #ffc4a8;
+    color: var(--warm-dark); font-size: 0.8rem; font-weight: 700;
+    padding: 0.3rem 0.75rem; border-radius: 8px; white-space: nowrap;
+  }
+  .lesson-body {
+    padding: 1.5rem; font-size: 0.9625rem;
+    line-height: 1.8; color: #2d3a55; min-height: 80px;
+  }
+  .lesson-body h2, .lesson-body h3 {
+    font-size: 1rem; font-weight: 700; color: var(--navy);
+    margin: 1.1rem 0 0.4rem;
+  }
+  .lesson-body h2:first-child, .lesson-body h3:first-child { margin-top: 0; }
+  .lesson-body p { margin-bottom: 0.75rem; }
+  .lesson-body p:last-child { margin-bottom: 0; }
+  .lesson-body ul, .lesson-body ol { padding-left: 1.4rem; margin-bottom: 0.75rem; }
+  .lesson-body li { margin-bottom: 0.3rem; }
+  .lesson-body strong { font-weight: 700; color: var(--navy); }
+  .lesson-body code {
+    background: var(--blue-light); color: var(--blue-dark);
+    padding: 0.1rem 0.4rem; border-radius: 4px;
+    font-size: 0.85rem; font-family: 'Courier New', monospace;
+  }
+  .lesson-body pre {
+    background: #f7f9ff; border: 1px solid #d4e0fc;
+    border-radius: 10px; padding: 1rem; overflow-x: auto; margin-bottom: 0.75rem;
+  }
+  .lesson-body pre code { background: none; color: var(--navy); padding: 0; }
+
+  .cursor {
+    display: inline-block; width: 2px; height: 0.95em;
+    background: var(--blue); margin-left: 1px; vertical-align: text-bottom;
+    animation: blink 0.8s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .lesson-footer {
+    padding: 1rem 1.5rem; border-top: 1px solid #edf1fb;
+    display: none; gap: 8px; align-items: center;
+  }
+  .btn-primary {
+    background: var(--blue); color: #fff; border: none;
+    border-radius: 9px; padding: 0.6rem 1.2rem;
+    font-family: var(--font); font-size: 0.9rem; font-weight: 700;
+    cursor: pointer; transition: background 0.15s;
+    box-shadow: 0 2px 10px rgba(26,107,250,0.3);
+  }
+  .btn-primary:hover { background: var(--blue-dark); }
+  .btn-secondary {
+    background: transparent; color: var(--muted);
+    border: 1.5px solid #d8e2f8; border-radius: 9px;
+    padding: 0.6rem 1.2rem;
+    font-family: var(--font); font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* loading */
+  .loading-dots { display: flex; gap: 5px; align-items: center; padding: 0.25rem 0; }
+  .loading-dots span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue); opacity: 0.3;
+    animation: dot 1.2s ease-in-out infinite;
+  }
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes dot { 0%,80%,100%{opacity:0.2} 40%{opacity:1} }
+
+  /* ── SECTIONS ── */
+  .section { padding: 5.5rem 1.5rem; }
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem; color: var(--blue); text-transform: uppercase;
+    letter-spacing: 0.1em; font-weight: 700; text-align: center; margin-bottom: 0.75rem;
+  }
+  .section h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 900;
+    letter-spacing: -0.03em; text-align: center;
+    margin-bottom: 3rem; color: var(--navy); line-height: 1.1;
+  }
+
+  /* how it works */
+  .steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+  }
+  .step {
+    background: var(--white); border: 1.5px solid rgba(26,107,250,0.1);
+    border-radius: 16px; padding: 1.75rem;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .step:hover { box-shadow: 0 4px 24px rgba(26,107,250,0.1); border-color: rgba(26,107,250,0.25); }
+  .step-icon {
+    width: 40px; height: 40px; background: var(--blue-light);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; margin-bottom: 1rem;
+  }
+  .step-num { font-size: 0.7rem; color: var(--blue); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--navy); }
+  .step p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+  /* features strip */
+  .features-strip {
+    background: var(--navy); border-radius: 20px;
+    padding: 1.5rem 2rem; margin-bottom: 4rem;
+    display: flex; flex-wrap: wrap; justify-content: space-around; gap: 1rem;
+  }
+  .feature-item { text-align: center; }
+  .feature-icon { font-size: 1.25rem; margin-bottom: 0.3rem; }
+  .feature-label { font-size: 0.8rem; font-weight: 600; color: #fff; }
+  .feature-sub { font-size: 0.72rem; color: rgba(255,255,255,0.5); margin-top: 1px; }
+
+  /* pricing */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; max-width: 580px; margin: 0 auto; }
+  .price-card {
+    background: var(--white); border: 1.5px solid rgba(26,107,250,0.12);
+    border-radius: 18px; padding: 2rem;
+    transition: box-shadow 0.2s;
+  }
+  .price-card.featured {
+    border-color: var(--blue);
+    box-shadow: 0 4px 32px rgba(26,107,250,0.15);
+  }
+  .price-tag-pill {
+    display: inline-block; background: var(--blue); color: #fff;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em;
+    padding: 0.25rem 0.65rem; border-radius: 6px;
+    text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .price-tier { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 0.5rem; }
+  .price-amount { font-size: 2.5rem; font-weight: 900; letter-spacing: -0.04em; color: var(--navy); margin-bottom: 0.2rem; }
+  .price-amount span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+  .price-desc { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .price-features { list-style: none; margin-bottom: 1.75rem; }
+  .price-features li {
+    font-size: 0.875rem; color: #4a5880; padding: 0.4rem 0;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid #f7f9ff;
+  }
+  .price-features li:last-child { border-bottom: none; }
+  .price-features li::before { content: '✓'; color: var(--blue); font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+  .price-btn {
+    width: 100%; padding: 0.8rem; border-radius: 10px;
+    font-family: var(--font); font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .price-btn.filled {
+    background: var(--blue); color: #fff; border: none;
+    box-shadow: 0 2px 12px rgba(26,107,250,0.35);
+  }
+  .price-btn.filled:hover { background: var(--blue-dark); }
+  .price-btn.outlined { background: #fff; color: var(--text); border: 1.5px solid #d8e2f8; }
+  .price-btn.outlined:hover { border-color: var(--blue); color: var(--blue); }
+
+  /* business */
+  .business-box {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a7a 100%);
+    border-radius: 24px; padding: 4rem 2rem;
+    text-align: center;
+  }
+  .business-box .section-label { color: rgba(255,255,255,0.5); }
+  .business-box h3 { font-size: clamp(1.5rem, 4vw, 2.25rem); font-weight: 900; color: #fff; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
+  .business-box p { font-size: 1rem; color: rgba(255,255,255,0.65); max-width: 420px; margin: 0 auto 2rem; line-height: 1.7; }
+  .btn-white {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fff; color: var(--navy);
+    padding: 0.8rem 1.75rem; border-radius: 11px;
+    font-family: var(--font); font-size: 1rem; font-weight: 700;
+    text-decoration: none; transition: opacity 0.15s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-white:hover { opacity: 0.9; }
+
+  /* divider */
+  .section-divider { border: none; border-top: 1px solid rgba(26,107,250,0.08); margin: 0; }
+
+  /* modal */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(13,31,60,0.5); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: #fff; border-radius: 20px;
+    padding: 2.5rem; max-width: 400px; width: 100%;
+    transform: translateY(20px) scale(0.97); transition: transform 0.25s;
+    text-align: center;
+    box-shadow: 0 16px 64px rgba(13,31,60,0.2);
+  }
+  .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+  .modal-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+  .modal h2 { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em; color: var(--navy); margin-bottom: 0.5rem; }
+  .modal p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.75rem; line-height: 1.65; }
+  .modal-stats {
+    display: flex; justify-content: center; gap: 2rem;
+    margin-bottom: 1.75rem; padding-bottom: 1.75rem;
+    border-bottom: 1px solid #edf1fb;
+  }
+  .modal-stat-value { font-size: 1.5rem; font-weight: 900; color: var(--navy); letter-spacing: -0.03em; }
+  .modal-stat-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; font-weight: 600; margin-top: 2px; }
+  .modal-btn {
+    width: 100%; padding: 0.875rem;
+    background: var(--blue); color: #fff; border: none;
+    border-radius: 11px; font-family: var(--font);
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    margin-bottom: 0.75rem; transition: background 0.15s;
+    box-shadow: 0 4px 16px rgba(26,107,250,0.35);
+  }
+  .modal-btn:hover { background: var(--blue-dark); }
+  .modal-skip {
+    background: none; border: none; color: #aab4cc;
+    font-family: var(--font); font-size: 0.875rem;
+    cursor: pointer; transition: color 0.15s;
+  }
+  .modal-skip:hover { color: var(--muted); }
+
+  /* footer */
+  footer {
+    background: var(--navy);
+    padding: 1.75rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  footer p { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.8rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.15s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.8); }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    h1 { font-size: 3rem; }
+    .search-wrap { flex-direction: column; padding: 0.75rem; gap: 6px; }
+    #generate-btn { width: 100%; justify-content: center; }
+    #topic-input { min-height: 48px; }
+    .features-strip { flex-direction: column; align-items: center; }
+  }
+
+  .lesson-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:32px}
+  .lt-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px;text-align:left}
+  .lt-card h3{margin:8px 0;color:var(--navy)} .lt-card p{color:var(--muted);line-height:1.55;margin-bottom:10px}
+  .lt-icon{font-size:1.8rem} .lt-quote{background:var(--blue-light);color:var(--navy)!important;border-radius:10px;padding:12px;font-weight:600}
+  .lt-q{color:var(--navy)!important;font-weight:600}
+  .lt-opt{display:block;width:100%;text-align:left;font:inherit;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;color:var(--text)}
+  .lt-opt:focus-visible,.biz-form input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .lt-opt.ok{background:#dcfce7;border-color:#16a34a} .lt-opt.no{background:#fee2e2;border-color:#dc2626}
+  .biz-form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+  .biz-form input{font:inherit;padding:12px 14px;border-radius:10px;border:0;min-width:180px;flex:1 1 180px;max-width:240px}
+  /* keep decorative circles and glow behind all hero content */
+  .hero { isolation: isolate; }
+  .hero > .circles, .hero::before { z-index: -1; }
+  .hero > *:not(.circles) { position: relative; z-index: 1; }
+  /* warm accent = rewards (XP, streaks); blue = learning; green/red = quiz answers */
+  .modal-stat:nth-child(-n+2) .modal-stat-value { color: var(--warm-dark); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon"><span></span><span></span><span></span></div>
+    <span class="logo-word">NOM<strong>EDU</strong></span>
+  </a>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#lessons">Lessons</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#business">For Business</a>
+  </div>
+  <div class="nav-right">
+    <a href="#" class="nav-login">Log in</a>
+    <button class="nav-cta" onclick="showModal()">Try NOMEDU Free →</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="circles" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="240" cy="240" r="60"/><circle cx="240" cy="240" r="100"/>
+    <circle cx="240" cy="240" r="140"/><circle cx="240" cy="240" r="180"/>
+    <circle cx="240" cy="240" r="220"/><circle cx="240" cy="240" r="260"/>
+    <circle cx="240" cy="240" r="300"/>
+  </svg>
+
+  <div class="hero-badge">Short AI lessons with pictures, quizzes and real-life scenarios</div>
+
+  <h1>Learn anything.<br><span class="blue">Your way.</span></h1>
+
+  <p class="hero-sub">NOMEDU is your AI tutor. Type any topic and get a short lesson built around your goals, style and pace, with pictures to see it, scenarios to picture it and quizzes to lock it in.</p>
+
+  <div class="search-wrap">
+    <textarea id="topic-input" placeholder="What do you want to learn today?" rows="1"
+      oninput="autoResize(this)" onkeydown="handleKey(event)"></textarea>
+    <button id="generate-btn" onclick="generateLesson()">Try NOMEDU Free →</button>
+  </div>
+
+  <p class="try-label">Try something like:</p>
+  <div class="chips">
+    <button class="chip" onclick="setTopic('Learn Python for beginners')"><span class="chip-icon">⌘</span> Learn Python for beginners</button>
+    <button class="chip" onclick="setTopic('Improve my public speaking')"><span class="chip-icon">♬</span> Improve my public speaking</button>
+    <button class="chip" onclick="setTopic('Learn Korean through K-pop')"><span class="chip-icon">♡</span> Learn Korean through K-pop</button>
+    <button class="chip" onclick="setTopic('Digital marketing basics')"><span class="chip-icon">↗</span> Digital marketing basics</button>
+  </div>
+
+  <div id="lesson-output">
+    <div class="lesson-card">
+      <div class="lesson-header">
+        <div>
+          <div class="lesson-topic-label">Your lesson</div>
+          <div class="lesson-topic-name" id="lesson-title">—</div>
+        </div>
+        <div class="xp-badge">+70 XP 🎉</div>
+      </div>
+      <div class="lesson-body" id="lesson-content">
+        <div class="loading-dots"><span></span><span></span><span></span></div>
+      </div>
+      <div class="lesson-footer" id="lesson-footer">
+        <button class="btn-primary" onclick="showModal()">Save progress & continue →</button>
+        <button class="btn-secondary" onclick="resetLesson()">New lesson</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- HOW IT WORKS -->
+<section class="section" id="lessons">
+  <div class="section-inner">
+    <div class="section-label">What a lesson looks like</div>
+    <h2>Short lessons you can see, try and remember</h2>
+    <div class="lesson-types">
+      <div class="lt-card"><div class="lt-icon">🖼️</div><h3>See it</h3><p>Each idea starts with a picture or diagram, so you get the concept before the jargon.</p></div>
+      <div class="lt-card"><div class="lt-icon">🎬</div><h3>Picture the situation</h3><p class="lt-quote">You're ordering coffee in Seoul and the barista asks you something. What do you say?</p><p>Simple real-life scenarios show how an idea works in practice.</p></div>
+      <div class="lt-card"><div class="lt-icon">✅</div><h3>Check it</h3><p>A quick quiz ends every lesson. Try one:</p>
+        <p class="lt-q">What does "annyeong" mean?</p>
+        <button class="lt-opt" onclick="ltPick(this,0)">Thank you</button>
+        <button class="lt-opt" onclick="ltPick(this,1)">Hello / goodbye</button>
+        <button class="lt-opt" onclick="ltPick(this,0)">Sorry</button>
+        <p class="lt-fb" id="lt-fb" aria-live="polite"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how" style="background:#f2f6ff;">
+  <div class="section-inner">
+    <div class="section-label">How it works</div>
+    <h2>From question to lesson in three steps</h2>
+
+    <div class="features-strip">
+      <div class="feature-item"><div class="feature-icon">✧</div><div class="feature-label">AI-Personalized</div><div class="feature-sub">Lessons made for you</div></div>
+      <div class="feature-item"><div class="feature-icon">◎</div><div class="feature-label">Your Goals</div><div class="feature-sub">Built around what matters</div></div>
+      <div class="feature-item"><div class="feature-icon">▣</div><div class="feature-label">Your Schedule</div><div class="feature-sub">Learn anytime, anywhere</div></div>
+      <div class="feature-item"><div class="feature-icon">↗</div><div class="feature-label">Track Progress</div><div class="feature-sub">See your growth</div></div>
+      <div class="feature-item"><div class="feature-icon">🏆</div><div class="feature-label">Stay Motivated</div><div class="feature-sub">XP, badges & streaks</div></div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">⌘</div>
+        <div class="step-num">Step 01</div>
+        <h3>Tell us what you want</h3>
+        <p>Type any topic, skill, or goal. Be as specific or broad as you like — our AI adapts instantly.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">✦</div>
+        <div class="step-num">Step 02</div>
+        <h3>Get a personalised lesson</h3>
+        <p>Your AI tutor generates a lesson tailored to your level, learning style, and pace — in seconds.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">🏆</div>
+        <div class="step-num">Step 03</div>
+        <h3>Build your streak</h3>
+        <p>Earn XP, complete daily missions, and unlock badges as you grow. Learning becomes a habit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="section-inner">
+    <div class="section-label">Pricing</div>
+    <h2>Simple, honest pricing</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Free</div>
+        <div class="price-amount">$0 <span>/ forever</span></div>
+        <div class="price-desc">Get started, no card needed.</div>
+        <ul class="price-features">
+          <li>10 lessons per day</li>
+          <li>XP &amp; streak tracking</li>
+          <li>AI tutor chat</li>
+          <li>Quiz &amp; flashcard modes</li>
+        </ul>
+        <button class="price-btn outlined" onclick="showModal()">Get started free</button>
+      </div>
+      <div class="price-card featured">
+        <div class="price-tag-pill">Most popular</div>
+        <div class="price-tier">Pro — Annual</div>
+        <div class="price-amount">$5 <span>/ month</span></div>
+        <div class="price-desc">Billed $60/year. Cancel anytime.</div>
+        <ul class="price-features">
+          <li>Unlimited lessons</li>
+          <li>Advanced AI personalization</li>
+          <li>Progress analytics</li>
+          <li>Priority support</li>
+          <li>Early feature access</li>
+        </ul>
+        <button class="price-btn filled" onclick="showModal()">Start free trial</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- FOR BUSINESS -->
+<section class="section" id="business">
+  <div class="section-inner">
+    <div class="business-box">
+      <div class="section-label">For Business</div>
+      <h3>Upskill your whole team</h3>
+      <p>Give every employee a personalised AI tutor that adapts to their role, goals, and pace. Built for modern L&amp;D teams.</p>
+      <form class="biz-form" name="business" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="business">
+        <p hidden><label>Leave empty <input name="bot-field"></label></p>
+        <input name="name" placeholder="Your name" aria-label="Your name" required>
+        <input name="email" type="email" placeholder="Work email" aria-label="Work email" required>
+        <input name="team_size" placeholder="Team size" aria-label="Team size">
+        <button class="btn-white" type="submit">Request a demo →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 NOMEDU. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+    <a href="mailto:hello@nomedu.com">Contact</a>
+  </div>
+</footer>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-icon">🎉</div>
+    <h2>Lesson complete!</h2>
+    <p>Create a free account to save your progress, build your streak, and keep learning every day.</p>
+    <div class="modal-stats">
+      <div class="modal-stat">
+        <div class="modal-stat-value">+70</div>
+        <div class="modal-stat-label">XP Earned</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-value">🔥 1</div>
+        <div class="modal-stat-label">Day Streak</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-value">1</div>
+        <div class="modal-stat-label">Lesson Done</div>
+      </div>
+    </div>
+    <button class="modal-btn" onclick="window.location.href='#'">Create free account →</button><br>
+    <button class="modal-skip" onclick="closeModal()">Maybe later</button>
+  </div>
+</div>
+
+<script>
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+  }
+  function handleKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); generateLesson(); }
+  }
+  function setTopic(text) {
+    const inp = document.getElementById('topic-input');
+    inp.value = text; autoResize(inp); generateLesson();
+  }
+  function resetLesson() {
+    document.getElementById('lesson-output').style.display = 'none';
+    document.getElementById('topic-input').value = '';
+    document.getElementById('topic-input').focus();
+  }
+
+  async function generateLesson() {
+    const input = document.getElementById('topic-input');
+    const topic = input.value.trim();
+    if (!topic) { input.focus(); return; }
+
+    const btn = document.getElementById('generate-btn');
+    const output = document.getElementById('lesson-output');
+    const content = document.getElementById('lesson-content');
+    const footer = document.getElementById('lesson-footer');
+    const title = document.getElementById('lesson-title');
+
+    btn.disabled = true; btn.textContent = 'Generating…';
+    title.textContent = topic;
+    content.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div>';
+    footer.style.display = 'none';
+    output.style.display = 'block';
+    setTimeout(() => output.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+
+    try {
+      content.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div>';
+
+      const res = await fetch('/.netlify/functions/lesson', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ topic })
+      });
+
+      if (!res.ok) throw new Error(`Error ${res.status}`);
+      const data = await res.json();
+
+      if (data.error) throw new Error(data.error);
+
+      content.innerHTML = md(data.text);
+      footer.style.display = 'flex';
+
+    } catch (err) {
+      content.innerHTML = `<p style="color:#dc2626">Something went wrong. Please try again in a moment.<br><small style="color:#aaa">${err.message}</small></p>`;
+    }
+
+    btn.disabled = false; btn.textContent = 'Try NOMEDU Free →';
+  }
+
+  function md(t) {
+    t = t.replace(/```[\w]*\n?([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
+    t = t.replace(/`([^`]+)`/g, '<code>$1</code>');
+    t = t.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+    t = t.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+    t = t.replace(/^# (.+)$/gm, '<h2>$1</h2>');
+    t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    t = t.replace(/\*(.+?)\*/g, '<em>$1</em>');
+    t = t.replace(/^[\-\*] (.+)$/gm, '<li>$1</li>');
+    t = t.replace(/(<li>[\s\S]*?<\/li>\n?)+/g, s => `<ul>${s}</ul>`);
+    t = t.replace(/\n\n+/g, '</p><p>');
+    if (!t.startsWith('<')) t = '<p>' + t + '</p>';
+    return t;
+  }
+
+  function ltPick(b,ok){const fb=document.getElementById('lt-fb');b.parentNode.querySelectorAll('.lt-opt').forEach(o=>o.classList.remove('ok','no'));b.classList.add(ok?'no':'ok');
+    if(b.textContent.startsWith('Hello')){b.className='lt-opt ok';fb.textContent='Correct! It works for both hello and goodbye.'}else{b.className='lt-opt no';fb.textContent='Not quite. Try another answer.'}}
+  function showModal() { document.getElementById('modal').classList.add('open'); }
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+  function handleOverlayClick(e) { if (e.target === document.getElementById('modal')) closeModal(); }
+</script>
+</body>
+</html>
