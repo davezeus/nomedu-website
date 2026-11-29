@@ -493,6 +493,38 @@
   .lt-opt.no{background:rgba(239,68,68,.22);border-color:#ef4444}
   .biz-form input{background:#fff;color:#0a1a3a}
   #topic-input::placeholder{color:#8294b8}
+
+  /* ===== MOBILE ===== */
+  html{-webkit-text-size-adjust:100%} body{overflow-x:hidden}
+  .nav-burger{display:none;width:44px;height:44px;background:transparent;border:1px solid var(--border);border-radius:10px;color:#fff;font-size:1.3rem;cursor:pointer}
+  @media (max-width:640px){
+    nav{height:60px;padding:0 1rem;gap:8px}
+    .nav-burger{display:inline-flex;align-items:center;justify-content:center}
+    .nav-login{display:none}
+    .nav-cta{padding:.55rem .8rem;font-size:.78rem}
+    .nav-links{position:fixed;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0a1a3a;border-bottom:1px solid var(--border);padding:.25rem 1rem 1rem;display:none}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:.95rem .25rem;font-size:1rem;border-bottom:1px solid rgba(255,255,255,.08)}
+    .hero{min-height:auto;padding:5.5rem 1rem 3rem}
+    h1{font-size:clamp(2.1rem,10vw,2.8rem)}
+    .hero-sub{font-size:1rem}
+    .hero-badge{font-size:.68rem;text-align:center}
+    .chip{font-size:.85rem;padding:.6rem .9rem;min-height:44px}
+    .section{padding:3.25rem 1rem}
+    .lesson-header{flex-direction:column;align-items:flex-start}
+    .lesson-body{padding:1.1rem 1rem}
+    .steps,.lesson-types{grid-template-columns:1fr}
+    .step{padding:1.25rem}
+    .features-strip{padding:1.25rem 1rem}
+    .price-card{padding:1.5rem}
+    .business-box{padding:2.5rem 1.25rem}
+    .biz-form input{max-width:none;flex:1 1 100%}
+    .biz-form button{width:100%;min-height:48px}
+    .lt-opt{min-height:44px}
+    .modal{padding:1.75rem 1.25rem;width:calc(100% - 2rem);max-height:90vh;overflow-y:auto}
+    .modal-stats{gap:1rem}
+  }
+  @media (max-width:380px){ .nav-cta{display:none} h1{font-size:2rem} }
 </style>
 </head>
 <body>
@@ -503,7 +535,7 @@
     <div class="nav-logo-icon"><span></span><span></span><span></span></div>
     <span class="logo-word">NOM<strong>EDU</strong></span>
   </a>
-  <div class="nav-links">
+  <div class="nav-links" id="nav-links">
     <a href="#how">How it works</a>
     <a href="#lessons">Lessons</a>
     <a href="#pricing">Pricing</a>
@@ -513,6 +545,7 @@
     <a href="#" class="nav-login">Log in</a>
     <button class="nav-cta" onclick="showModal()">Try NOMEDU Free →</button>
   </div>
+  <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
 </nav>
 
 <!-- HERO -->
@@ -790,6 +823,10 @@
 
   function ltPick(b,ok){const fb=document.getElementById('lt-fb');b.parentNode.querySelectorAll('.lt-opt').forEach(o=>o.classList.remove('ok','no'));b.classList.add(ok?'no':'ok');
     if(b.textContent.startsWith('Hello')){b.className='lt-opt ok';fb.textContent='Correct! It works for both hello and goodbye.'}else{b.className='lt-opt no';fb.textContent='Not quite. Try another answer.'}}
+  (function(){var b=document.getElementById('nav-burger'),l=document.getElementById('nav-links');if(!b||!l)return;
+    function set(o){l.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'}
+    b.addEventListener('click',function(){set(!l.classList.contains('open'))});
+    l.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});})();
   function showModal() { document.getElementById('modal').classList.add('open'); }
   function closeModal() { document.getElementById('modal').classList.remove('open'); }
   function handleOverlayClick(e) { if (e.target === document.getElementById('modal')) closeModal(); }
